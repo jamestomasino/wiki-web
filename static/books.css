@@ -1,0 +1,63 @@
+.books-search {
+  margin-bottom: 1rem;
+}
+.books-search label {
+  display: block;
+  padding: 0;
+}
+.books-search input {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+.books-search p {
+  margin: .5rem 0 0;
+}
+/* Fixed columns keep the table from shifting as rows are filtered. */
+table {
+  table-layout: fixed;
+  width: 100%;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  cursor: auto;
+}
+th:nth-child(3) {
+  width: 42%;
+}
+th button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-align: inherit;
+  cursor: pointer;
+}
+th button span::after {
+  content: ' \2195';
+  opacity: .5;
+}
+th[aria-sort=ascending] span::after {
+  content: ' \25B2';
+  opacity: 1;
+}
+th[aria-sort=descending] span::after {
+  content: ' \25BC';
+  opacity: 1;
+}
+@media (max-width: 40em) {
+  table {
+    font-size: .75em;
+  }
+  th, td {
+    padding: 6px 4px;
+  }
+  th:nth-child(3) {
+    width: 36%;
+  }
+}

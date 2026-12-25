@@ -229,7 +229,10 @@ function renderFile(buffer, fullUrl, res) {
 
   const env = {}
   const dirty = prefix + md.render(markdownBody, env)
-  const content = DOMPurify.sanitize(dirty, { USE_PROFILES: { html: true } })
+  let content = DOMPurify.sanitize(dirty, { USE_PROFILES: { html: true } })
+  if (isBookIndex(fullUrl)) {
+    content = '<link rel="stylesheet" href="/books.css">' + content + '<script src="/books.js"></script>'
+  }
   const pageTitle = parsed.frontmatter && parsed.frontmatter.title ? parsed.frontmatter.title : env.title
   const title = (pageTitle || 'Tomasino Wiki') + ' | Tomasino Wiki'
   res.render('basic', { title: title, content: content, canonical: fullUrl})
@@ -242,6 +245,10 @@ function isBookPath(fullUrl) {
   } catch (_e) {
     return false
   }
+}
+
+function isBookIndex(fullUrl) {
+  return isBookPath(fullUrl) && /^\/books\/(index)?$/.test(new URL(fullUrl).pathname)
 }
 
 function parseFrontmatter(raw) {
